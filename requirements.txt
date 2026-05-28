@@ -1,0 +1,7 @@
+dxcam>=0.0.5
+HumanMoveMouse>=1.2.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+PyYAML>=6.0
+pyautogui>=0.9.54
+pydirectinput>=1.0.4

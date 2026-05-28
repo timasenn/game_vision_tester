@@ -1,0 +1,103 @@
+name: poe_map_locations
+
+repeat: 1
+between_iterations_delay: 1
+stop_on_failure: true
+
+record_video: false
+video_fps: 30             
+video_max_width: 1920      
+video_realtime: true        
+video_remux_fps: true      
+
+threshold: 0.86
+timeout: 20
+poll_interval: 0.08
+
+capture:
+  monitor: 0
+  fps: 60
+  region: null  
+mouse:
+  speed_factor: 3
+  jitter_amplitude: 0.22
+  num_points: 110
+  straight: false
+
+# Области поиска 
+regions:
+  stash: [20, 180, 1200, 1100]
+  inventory: [1050, 180, 1750, 950]
+
+steps:
+  - action: assert_visible  #якоря
+    template: hideout_indicator.png
+    timeout: 5
+
+  - action: click
+    template: stash.png
+    timeout: 5
+
+  - action: click
+    template: maps_tab.png
+    timeout: 5
+
+  - action: click
+    templates: 
+      - maps_tab_2.png
+      - maps_tab_2_alt.png
+    region: stash
+    timeout: 5
+
+  - action: ctrl_click
+    template: map_in_stash.png
+    region: stash
+    timeout: 5
+
+  - action: press
+    key: esc
+    release_modifiers: true
+    delay: 0.15
+
+  - action: click
+    template: map_device.png
+    timeout: 5
+
+  - action: click
+    template: volcano_map.png
+    timeout: 5
+
+  - action: ctrl_click
+    template: map_in_inventory.png
+    timeout: 5
+
+  - action: click
+    template: activate_button.png
+    timeout: 5
+
+  - action: delay
+    seconds: 4
+
+  - action: click
+    template: volcano_portal.png
+    timeout: 5
+    start_load_timer: volcano_map_load
+
+  # Замер: от клика по порталу до появления якоря на карте
+  - action: measure_load
+    template: volcano_confirm.png
+    name: volcano_map_load
+    timeout: 60
+
+  # Выйти в Hideout и замерить время возврата
+  - action: click
+    template: hideout_portal.png
+    timeout: 10
+    start_load_timer: hideout_load
+
+  - action: measure_load
+    template: hideout_indicator.png
+    name: hideout_load
+    timeout: 60
+
+

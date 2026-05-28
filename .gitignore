@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Reports / artifacts
+reports/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log

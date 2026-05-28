@@ -1,0 +1,30 @@
+# Пример сценария автотестирования игры
+# Перед запуском положите PNG-шаблоны в каталог templates/
+
+name: example_smoke_test
+
+# Порог совпадения и таймауты по умолчанию
+threshold: 0.85
+timeout: 15
+poll_interval: 0.1
+
+capture:
+  monitor: 0
+  fps: 60
+  # Область игрового окна (left, top, right, bottom). null = весь экран
+  region: null
+
+mouse:
+  speed_factor: 1.2
+  jitter_amplitude: 0.25
+  num_points: 120
+  straight: false
+
+steps:
+  - action: wait_for
+    template: map_device.png
+    timeout: 20
+
+  - action: click
+    template: map_device.png
+
